@@ -1,0 +1,17 @@
+{
+  "name": "Soundly",
+  "type": "website",
+  "font": "Satoshi",
+  "accent": "#7fc4ff",
+  "status": "Coming Soon",
+  "tagline": "Volume control, reimagined as a dial you'll enjoy turning.",
+  "ui": "soundly",
+  "disclaimer": "Coming soon.",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "url": "",
+  "button": ""
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Eminence",
+  "type": "website",
+  "font": "Chillax",
+  "accent": "#ff5fc0",
+  "status": "Coming Soon",
+  "tagline": "Revise smarter on your Mac, with AI that truly understands your material.",
+  "ui": "chat",
+  "disclaimer": "Coming soon.",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "url": "",
+  "button": ""
+}

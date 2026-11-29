@@ -1,0 +1,17 @@
+{
+  "name": "Revisionary",
+  "type": "website",
+  "font": "Kalam-Variable",
+  "accent": "#ee7671",
+  "status": "Available Now",
+  "tagline": "Turn anything into flashcards and actually remember it.",
+  "ui": "revisionary",
+  "disclaimer": "",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "url": "https://blrevisionary.vercel.app/",
+  "button": "Open Revisionary"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "The Last Keeping",
+  "type": "website",
+  "font": "Britney-Variable",
+  "accent": "#1b1b1b",
+  "status": "Coming Soon",
+  "tagline": "A new experience from BlackLemon — details soon.",
+  "ui": "default",
+  "disclaimer": "Coming soon.",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "url": "",
+  "button": ""
+}
