@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eminence — Study, illuminated</title>
+<meta name="description" content="Eminence is a study app for macOS that keeps your course files, notes, lectures and revision in one place, with AI that runs on your Mac.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:title" content="Eminence — Study, illuminated">
+<meta property="og:description" content="Course files, notes, lectures and revision in one place, with AI that runs on your Mac.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* Decide before first paint whether the intro runs, so nothing flashes. */
+  (function () {
+    var d = document.documentElement;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var skip = /[?&]nointro\b/.test(location.search) || location.hash.length > 1;
+    if (reduce || skip) d.classList.add('no-intro', 'revealed');
+    try { if (localStorage.getItem('eminence_theme') === 'light') d.setAttribute('data-theme', 'light'); } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<!-- Shared SVG defs: the Eminence star and its gradient -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="starGrad" x1="10" y1="90" x2="90" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF5FC0"/>
+      <stop offset=".5" stop-color="#FF8A4C"/>
+      <stop offset="1" stop-color="#FFCB2E"/>
+    </linearGradient>
+    <symbol id="star" viewBox="0 0 100 100">
+      <path d="M50 10 L62.9 37.1 L90 50 L62.9 62.9 L50 90 L37.1 62.9 L10 50 L37.1 37.1 Z" fill="url(#starGrad)" stroke="#FF8C42" stroke-width="1.2" stroke-linejoin="miter"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ INTRO (scroll-driven, removed after the flash) ============ -->
+<div id="intro" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <div class="intro-word" id="introWord"><span>E</span><span>M</span><span>I</span><span>N</span><span>E</span><span>N</span><span>C</span><span>E</span></div>
+  <p class="intro-line" id="introLine1">Every course. Every note. Every lecture.</p>
+  <p class="intro-line big" id="introLine2">One brilliant place.</p>
+  <div class="intro-hint" id="introHint"><span>Scroll</span><i></i></div>
+  <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+</div>
+<div id="track" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<!-- ============ NAV (matches the BlackLemon Studios site) ============ -->
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4.5 20 11"/><path d="M6.3 9.4V19h11.4V9.4"/><path d="M10 19v-4.4h4V19"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.4A8 8 0 1 1 10.6 4 6.3 6.3 0 0 0 20 13.4z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></symbol>
+</defs></svg>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="bls-brand" href="../index.html" aria-label="BlackLemon Studios home"><img src="assets/blacklemon-logo.png" alt="" width="30" height="30"><span>BlackLemon&nbsp;Studios</span></a>
+    <nav class="nicons" aria-label="BlackLemon Studios">
+      <a class="nlink" href="../index.html"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg></span><span class="tx">Home</span></a>
+      <button class="nlink moon" id="themeBtn" type="button" title="Toggle light mode" aria-label="Toggle light mode"><span class="ic"><svg class="sun" viewBox="0 0 24 24"><use href="#i-sun"/></svg><svg class="moonic" viewBox="0 0 24 24"><use href="#i-moon"/></svg></span></button>
+    </nav>
+  </div>
+</header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<nav class="rail" id="rail" aria-label="Chapters">
+  <a href="#top"><span>Eminence</span></a>
+  <a href="#private"><span>Private</span></a>
+  <a href="#ask"><span>Ask</span></a>
+  <a href="#radar"><span>Lecture Radar</span></a>
+  <a href="#library"><span>Your library</span></a>
+  <a href="#tools"><span>Study tools</span></a>
+  <a href="#graph"><span>Visualise</span></a>
+  <a href="#day"><span>A day with Eminence</span></a>
+  <a href="#studio"><span>Appearance</span></a>
+  <a href="#zen"><span>Zen Mode</span></a>
+  <a href="#more"><span>And more</span></a>
+  <a href="#faq"><span>Questions</span></a>
+  <a href="#download"><span>Download</span></a>
+</nav>
+
+<main id="site">
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="hero">
+    <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+    <canvas class="hero-stars" id="heroStars" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <img class="hero-icon rise" src="assets/icon.png" alt="Eminence app icon" width="132" height="132">
+      <p class="eyebrow rise d1">Eminence for Mac</p>
+      <h1 class="rise d2">Study, <span class="grad shine">illuminated.</span></h1>
+      <p class="lede rise d3">Your course files, notes, lectures and revision in one place, with AI that runs on your Mac by default.</p>
+      <div class="cta-row rise d4">
+        <span class="em-dl"><a class="btn primary em-dl-main" href="https://github.com/SkillzNoLogic/eminence-releases/releases/download/v1.2/Eminence-1.2.dmg">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download for Mac</a><button class="btn primary em-dl-more" type="button" aria-label="All download options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="em-dl-menu" role="menu"><span class="em-dl-hd">All downloads</span><a class="em-dl-i" role="menuitem" href="https://github.com/SkillzNoLogic/eminence-releases/releases/download/v1.2/Eminence-1.2.dmg"><b>Mac · Apple Silicon</b><em>.dmg</em></a><a class="em-dl-i" role="menuitem" href="https://github.com/SkillzNoLogic/eminence-releases/releases/download/v1.2/Eminence-1.2.pkg"><b>Mac · Apple Silicon</b><em>.pkg installer</em></a></span></span>
+        <a class="btn ghost" href="#showcase">See it in action</a>
+      </div>
+      <p class="fine rise d5">macOS 27 or later · Apple Silicon</p>
+      <!-- SITE CREDIT. REQUIRED. DO NOT REMOVE, HIDE OR EDIT (see AGENTS.md at the repo root). -->
+      <p class="madeby rise d5">Made by <a href="https://github.com/SkillzNoLogic" target="_blank" rel="noopener"><span class="grad">@SkillzNoLogic</span></a></p>
+    </div>
+    <div class="scroll-cue rise d5" aria-hidden="true"><i></i></div>
+  </section>
+
+  <!-- ============ APP WINDOW (tilts upright on scroll) ============ -->
+  <section id="showcase" class="showcase">
+    <div class="win-stage">
+      <div class="win app-win" id="appWin">
+        <div class="win-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="win-title">Eminence</span></div>
+        <div class="app-body">
+          <aside class="side">
+            <p class="side-h">Courses</p>
+            <a class="active"><b style="--c:#34D399"></b>Biology</a>
+            <a><b style="--c:#60A5FA"></b>Chemistry</a>
+            <a><b style="--c:#FB923C"></b>Mathematics</a>
+            <a><b style="--c:#F472B6"></b>English</a>
+            <p class="side-h">Study</p>
+            <a><b style="--c:#A78BFA"></b>Flashcards <em>12</em></a>
+            <a><b style="--c:#FBBF24"></b>Planner</a>
+            <a><b style="--c:#2DD4BF"></b>Lectures</a>
+            <a><b style="--c:#F87171"></b>Mind Maps</a>
+            <a><b style="--c:#94A3B8"></b>Chess</a>
+          </aside>
+          <div class="app-main">
+            <p class="greet">Good afternoon, <span class="grad">Sam</span></p>
+            <div class="tiles">
+              <div class="tile"><span class="tile-k">Due today</span><span class="tile-v">12 cards</span><span class="tile-s">Biology · Chemistry</span></div>
+              <div class="tile"><span class="tile-k">Next deadline</span><span class="tile-v">Lab report</span><span class="tile-s">Canvas · Fri 5:00 pm</span></div>
+              <div class="tile"><span class="tile-k">Last lecture</span><span class="tile-v">Respiration</span><span class="tile-s">3 exam cues flagged</span></div>
+            </div>
+            <div class="composer">
+              <span class="comp-ph">Ask Eminence anything…</span>
+              <span class="comp-model">Apple Intelligence</span>
+              <span class="comp-mic"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3zm6-3a6 6 0 01-12 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="win-glow" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ LENS CLOSE-UP (pinned, zooms out) ============ -->
+  <section id="private" class="lens">
+    <div class="lens-sticky">
+      <div class="lens-world">
+        <div class="lens-rig">
+          <div class="l-housing"></div>
+          <div class="l-rim r1"></div>
+          <div class="l-rim r2"></div>
+          <div class="l-glass"></div>
+          <div class="l-iris"></div>
+          <svg class="l-star"><use href="#star"/></svg>
+          <div class="l-reflect"></div>
+        </div>
+        <svg class="l-spark s1"><use href="#star"/></svg>
+        <svg class="l-spark s2"><use href="#star"/></svg>
+        <svg class="l-spark s3"><use href="#star"/></svg>
+      </div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="lens-text">
+        <p class="lens-eyebrow">On-device by default</p>
+        <h2 class="lens-head">Nothing leaves your Mac.</h2>
+      </div>
+      <div class="lens-copy">
+        <p>Transcription, dictation, text recognition, search, image generation and the language models all run locally. Nothing is sent anywhere unless you pick a cloud engine or turn on web search.</p>
+        <ul class="lens-pills">
+          <li>Sandboxed</li><li>Keychain-sealed keys</li><li>Encrypted notes</li><li>Signed updates</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ASK EMINENCE (scrollytelling) ============ -->
+  <section id="ask" class="ask">
+    <div class="ask-steps">
+      <article class="step" data-step="1">
+        <p class="eyebrow pink">Ask Eminence</p>
+        <h2>Ask in your own words.</h2>
+        <p>"Explain osmosis." "Find my notes on cells." "Quiz me on chemistry." Eminence works out what you want, and which subject you want it for.</p>
+      </article>
+      <article class="step" data-step="2">
+        <p class="eyebrow orange">Grounded answers</p>
+        <h2>Answers that cite the page.</h2>
+        <p>Every answer draws on your own files and cites them. Click a chip and the PDF opens on the exact page.</p>
+      </article>
+      <article class="step" data-step="3">
+        <p class="eyebrow yellow">Creates and opens</p>
+        <h2>From a question to revision in one line.</h2>
+        <p>Ask for flashcards or a quiz and Eminence makes them from your material, then opens them. Quizzes only come from real material, so nothing is made up.</p>
+      </article>
+    </div>
+    <div class="ask-visual">
+      <div class="win chat" id="chat">
+        <div class="win-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="win-title">Ask Eminence</span><span class="chip-model">Llama 3 8B · On device</span></div>
+        <div class="chat-body">
+          <div class="msg user m" data-at="1"><span class="typed" data-text="Explain osmosis using my biology notes"></span></div>
+          <div class="msg bot m" data-at="2">
+            <div class="bot-ic"><svg><use href="#star"/></svg></div>
+            <div class="stream" id="stream">
+              <span>Osmosis is the movement of water across a partially permeable membrane, from a dilute solution to a more concentrated one.</span>
+              <a class="cite">Cells &amp; Transport.pdf · Page 14</a>
+              <span>In Lecture 6, your lecturer called it "diffusion, but only for water", and flagged it as likely on the midterm.</span>
+              <a class="cite">Lecture 6 transcript · 12:40</a>
+            </div>
+          </div>
+          <div class="msg user m" data-at="3"><span class="typed" data-text="Make flashcards for sci"></span></div>
+          <div class="msg bot m deck" data-at="3">
+            <div class="bot-ic"><svg><use href="#star"/></svg></div>
+            <div class="deck-card">
+              <div class="deck-stack"><i></i><i></i><i><b>Where does osmosis move water to?</b></i></div>
+              <div><p class="deck-t">18 flashcards created</p><p class="deck-s">Science · Cells &amp; Transport</p><span class="deck-btn">Open deck</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="composer small"><span class="comp-ph">Ask about your courses…</span><span class="comp-mic"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3zm6-3a6 6 0 01-12 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LECTURE RADAR (pinned, transcript scrubs) ============ -->
+  <section id="radar" class="radar">
+    <div class="radar-sticky">
+      <div class="radar-bg" aria-hidden="true"></div>
+      <div class="radar-head">
+        <p class="eyebrow teal">Lecture Radar</p>
+        <h2>It hears what <span class="grad-cool">matters.</span></h2>
+        <p class="sub">Live, on-device transcription that listens to how your lecturer speaks as well as what they say.</p>
+      </div>
+      <div class="radar-stage">
+        <div class="win rec">
+          <div class="rec-top">
+            <span class="rec-dot"></span><span class="rec-l">Recording · Biology</span>
+            <span class="rec-t" id="recTime">00:42:17</span>
+          </div>
+          <canvas class="wave" id="wave"></canvas>
+          <div class="transcript" id="transcript"></div>
+        </div>
+        <div class="flags" id="flags">
+          <div class="flag exam" data-at="exam1"><span class="fl-k">Exam cue</span><span class="fl-v">"Write this down"</span></div>
+          <div class="flag exam" data-at="exam2"><span class="fl-k">Exam cue</span><span class="fl-v">"This will be on the midterm"</span></div>
+          <div class="flag ann" data-at="ann"><span class="fl-k">Announcement</span><span class="fl-v">Lab report now due Friday</span></div>
+          <div class="flag q" data-at="q"><span class="fl-k">Question, answered live</span><span class="fl-v">Oxygen is the final electron acceptor, so NADH can be recycled. <a class="cite">Respiration.pdf · Page 8</a></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATEMENT (words light up) ============ -->
+  <section class="statement">
+    <p id="statement">Link a folder and Eminence reads <em>all of it.</em> PDFs, scanned pages, slides, Word files, notes and lecture transcripts. Then it answers with <em>the page it came from.</em></p>
+  </section>
+
+
+  <!-- ============ YOUR LIBRARY (files pour into the star) ============ -->
+  <section id="library" class="library">
+    <div class="lib-sticky">
+      <div class="lib-head">
+        <p class="eyebrow orange">Your library</p>
+        <h2 class="reveal-words">One folder in.<br><span class="grad">Every page answerable.</span></h2>
+      </div>
+      <div class="lib-stage" id="libStage" aria-hidden="true">
+        <div class="lib-core"><div class="lib-rings"><i></i><i></i><i></i></div><svg><use href="#star"/></svg></div>
+      </div>
+      <div class="lib-result" id="libResult">
+        <div class="lr-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>osmosis</span><em>3 sources</em></div>
+        <div class="lr-row"><b class="ft" style="--fc:#FF7A7A">PDF</b><span>Cells &amp; Transport.pdf</span><em>Page 14</em></div>
+        <div class="lr-row"><b class="ft" style="--fc:#2DD4BF">TXT</b><span>Lecture 6 transcript</span><em>12:40</em></div>
+        <div class="lr-row"><b class="ft" style="--fc:#A78BFA">MD</b><span>Biology notes.md</span><em>Transport</em></div>
+      </div>
+      <p class="lib-count"><span id="libCount">0</span> of <span id="libTotal">14</span> files read</p>
+    </div>
+  </section>
+
+  <!-- ============ STUDY TOOLS (horizontal gallery) ============ -->
+  <section id="tools" class="tools">
+    <div class="tools-head">
+      <p class="eyebrow violet">Study tools</p>
+      <h2>Revision that actually sticks.</h2>
+    </div>
+    <div class="tools-track" id="toolsTrack">
+
+      <article class="tcard c-flash">
+        <div class="t-vis">
+          <div class="flip"><div class="flip-in"><div class="f-front">Where does the Krebs cycle take place?</div><div class="f-back">In the mitochondrial matrix.</div></div></div>
+          <div class="grades"><span class="g1">Again</span><span class="g2">Hard</span><span class="g3">Good</span><span class="g4">Easy</span></div>
+        </div>
+        <h3>Flashcards</h3>
+        <p>Spaced repetition with SM-2. Cards flip in glass, and you can make them from any file, page, transcript or subject.</p>
+      </article>
+
+      <article class="tcard c-quiz">
+        <div class="t-vis">
+          <div class="quiz">
+            <p class="q-q">Which molecule is the final electron acceptor?</p>
+            <span class="q-o">Glucose</span><span class="q-o">NADH</span><span class="q-o ok">Oxygen</span><span class="q-o">Pyruvate</span>
+          </div>
+        </div>
+        <h3>Quizzes</h3>
+        <p>Multiple choice and short answer. The AI grades short answers against a model answer and tells you what you missed.</p>
+      </article>
+
+      <article class="tcard c-mind">
+        <div class="t-vis">
+          <svg class="mind" viewBox="0 0 320 200">
+            <g class="mm-lines" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2">
+              <path pathLength="1" d="M160 100 C120 100 110 45 70 45"/>
+              <path pathLength="1" d="M160 100 C120 100 110 155 70 155"/>
+              <path pathLength="1" d="M160 100 C200 100 210 45 250 45"/>
+              <path pathLength="1" d="M160 100 C200 100 210 155 250 155"/>
+            </g>
+            <g class="mm-nodes">
+              <rect x="105" y="82" width="110" height="36" rx="18" class="mm-root"/><text x="160" y="105">Photosynthesis</text>
+              <rect x="15" y="30" width="110" height="30" rx="15"/><text x="70" y="50">Light reactions</text>
+              <rect x="15" y="140" width="110" height="30" rx="15"/><text x="70" y="160">Chlorophyll</text>
+              <rect x="195" y="30" width="110" height="30" rx="15"/><text x="250" y="50">Calvin cycle</text>
+              <rect x="195" y="140" width="110" height="30" rx="15"/><text x="250" y="160">ATP &amp; NADPH</text>
+            </g>
+          </svg>
+          <div class="keys"><kbd>Tab</kbd> child <kbd>Return</kbd> sibling <kbd>⌫</kbd> delete</div>
+        </div>
+        <h3>Mind maps</h3>
+        <p>A free-form canvas you drive from the keyboard. Drag whole branches and drop in pictures.</p>
+      </article>
+
+      <article class="tcard c-dump">
+        <div class="t-vis dump">
+          <div class="messy"><span>krebs cycle?? matrix</span><span>lab due fri!!</span><span>ATP vs NADH</span><span>ask about O2</span></div>
+          <div class="arrow"><kbd>⌘↩</kbd></div>
+          <div class="neat"><b>Respiration</b><span>Krebs cycle: matrix</span><span>ATP vs NADH</span><span>Role of O₂</span><b>To do</b><span>Lab report: Friday</span></div>
+        </div>
+        <h3>Brain Dump</h3>
+        <p>Type everything on your mind and press Organise. You get a clean outline and a mind map, checked so nothing is invented.</p>
+      </article>
+
+      <article class="tcard c-sheet">
+        <div class="t-vis">
+          <div class="doc">
+            <p class="doc-f">Revision Sheet.md</p>
+            <p class="doc-h">Cellular respiration</p><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:85%"></i>
+            <p class="doc-h">Key equations</p><i style="--w:60%"></i><i style="--w:70%"></i>
+            <p class="doc-h">Likely exam topics</p><i style="--w:88%"></i><i style="--w:52%"></i>
+          </div>
+        </div>
+        <h3>Revision sheets</h3>
+        <p>A structured summary of a whole subject, saved to the course folder as Markdown you can keep editing.</p>
+      </article>
+
+      <article class="tcard c-plan">
+        <div class="t-vis">
+          <div class="cal">
+            <p class="cal-m">December</p>
+            <div class="cal-g" id="calGrid"></div>
+          </div>
+        </div>
+        <h3>Planner</h3>
+        <p>Exams and office hours go to Calendar, assignments to Reminders. The syllabus parser finds the dates for you.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ VISUALISE (graph draws on scroll) ============ -->
+  <section id="graph" class="graph">
+    <div class="graph-sticky">
+      <div class="graph-copy">
+        <p class="eyebrow orange">Visualise</p>
+        <h2>Paste the maths.<br>Watch it draw.</h2>
+        <p class="sub">Type plain text, LaTeX or Unicode. Eminence graphs every equation in a paragraph and marks the exact intercepts, as fractions and multiples of π.</p>
+        <div class="eq-input"><span class="eq-caret" id="eqText">y = \sin x</span></div>
+        <ul class="eq-list">
+          <li class="e1"><b></b><span>y = sin x</span><em>x = −π, 0, π</em></li>
+          <li class="e2"><b></b><span>y = x²⁄4 − 1</span><em>x = ±2 · y = −1</em></li>
+          <li class="e3"><b></b><span>x² + y² = 4</span><em>implicit circle</em></li>
+        </ul>
+      </div>
+      <div class="graph-plot">
+        <svg id="plot" viewBox="0 0 600 600" aria-label="Graph of three equations"></svg>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ A DAY WITH EMINENCE (sun crosses the sky) ============ -->
+  <section id="day" class="day">
+    <div class="day-sticky">
+      <div class="day-sky" id="daySky" aria-hidden="true"></div>
+      <div class="day-stars" id="dayStars" aria-hidden="true"></div>
+      <svg class="day-arc" viewBox="0 0 1000 560" aria-hidden="true">
+        <defs>
+          <radialGradient id="sunGlow"><stop offset="0" stop-color="#FFCB2E" stop-opacity=".55" id="sunGlowStop"/><stop offset="1" stop-color="#FFCB2E" stop-opacity="0"/></radialGradient>
+        </defs>
+        <line class="horizon" x1="-600" y1="520" x2="1600" y2="520"/>
+        <path class="arc-dash" d="M80 520 A420 420 0 0 1 920 520"/>
+        <path class="arc-lit" id="arcLit" d="M80 520 A420 420 0 0 1 920 520" pathLength="1"/>
+        <g id="sun"><circle r="110" fill="url(#sunGlow)"/><use href="#star" x="-36" y="-36" width="72" height="72"/></g>
+      </svg>
+      <div class="day-head">
+        <p class="eyebrow yellow">A day with Eminence</p>
+        <h2 class="reveal-words">A day, <span class="grad">illuminated.</span></h2>
+      </div>
+      <div class="day-clock" id="dayClock" aria-hidden="true">7:30<small>am</small></div>
+      <div class="day-moments">
+        <article class="moment on" style="--mc:#5EEAD4"><span class="m-time">9:00 am · Lecture</span><h3>The lecture starts.</h3><p>Press <kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd> from any app. Lecture Radar transcribes on-device and flags every exam cue.</p></article>
+        <article class="moment" style="--mc:#B79CFF"><span class="m-time">1:00 pm · Lunch</span><h3>Twelve cards, one sandwich.</h3><p>Spaced repetition picks exactly what's due, from the lecture you just recorded.</p></article>
+        <article class="moment" style="--mc:#FFD34D"><span class="m-time">5:30 pm · Planning</span><h3>Canvas moved the deadline.</h3><p>The lab report is now due Friday. It's already in Calendar and Reminders.</p></article>
+        <article class="moment" style="--mc:#FF7CCB"><span class="m-time">10:00 pm · Revision</span><h3>One more hour, no distractions.</h3><p><kbd>⌃</kbd><kbd>⌘</kbd><kbd>J</kbd> enters Zen Mode. Ask anything and it answers from your own notes.</p></article>
+        <div class="m-dots"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GRADIENT STUDIO (interactive) ============ -->
+  <section id="studio" class="studio">
+    <div class="studio-canvas" id="studioCanvas" aria-hidden="true"></div>
+    <div class="studio-inner">
+      <div class="studio-copy">
+        <p class="eyebrow">Appearance</p>
+        <h2>Make it yours.</h2>
+        <p class="sub">Liquid Glass throughout, with your own tint. In Gradient Studio you place colour sources on a canvas shaped like your window, and the blend becomes your theme. <strong>Try it: drag the dots.</strong></p>
+        <div class="presets" id="presets"></div>
+      </div>
+      <div class="win glass-win" id="glassWin">
+        <div class="win-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="win-title">Settings · Appearance</span></div>
+        <div class="gw-body">
+          <div class="gw-row"><span>Theme</span>
+            <div class="seg" id="themeSeg"><button type="button">Light</button><button type="button" class="on">Dark</button><button type="button">System</button><button type="button">Raw</button></div>
+          </div>
+          <div class="gw-row"><span>Translucency</span><input type="range" min="0" max="100" value="62" id="transl" aria-label="Translucency"></div>
+          <div class="gw-row"><span>Blend</span><em>OKLab · 12 presets</em></div>
+          <div class="gw-preview"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ ZEN MODE (the noise drifts away) ============ -->
+  <section id="zen" class="zen">
+    <div class="zen-sticky">
+      <div class="zen-noise" aria-hidden="true">
+        <span class="zn" style="--x:8%;--y:18%"><span class="zn-in" style="--d:0s"><i style="--c:#60A5FA"></i>Messages · 4 new</span></span>
+        <span class="zn" style="--x:70%;--y:12%"><span class="zn-in" style="--d:-1s"><i style="--c:#A78BFA"></i>12 cards due</span></span>
+        <span class="zn" style="--x:80%;--y:40%"><span class="zn-in" style="--d:-2s"><i style="--c:#FCA5A5"></i>Calendar · Chem exam</span></span>
+        <span class="zn" style="--x:6%;--y:52%"><span class="zn-in" style="--d:-3s"><i style="--c:#FDE68A"></i>Reminders · Essay due</span></span>
+        <span class="zn" style="--x:20%;--y:80%"><span class="zn-in" style="--d:-1.5s"><i style="--c:#86EFAC"></i>Mail · 9 unread</span></span>
+        <span class="zn" style="--x:66%;--y:78%"><span class="zn-in" style="--d:-2.5s"><i style="--c:#2DD4BF"></i>Lecture 6 transcript ready</span></span>
+        <span class="zn" style="--x:34%;--y:8%"><span class="zn-in" style="--d:-0.5s"><i style="--c:#F9A8D4"></i>Quiz · 8 of 10</span></span>
+        <span class="zn" style="--x:44%;--y:88%"><span class="zn-in" style="--d:-3.5s"><i style="--c:#FF9C66"></i>Mind map saved</span></span>
+        <span class="zn" style="--x:86%;--y:64%"><span class="zn-in" style="--d:-4s"><i style="--c:#93C5FD"></i>Drive · 3 files synced</span></span>
+        <span class="zn" style="--x:14%;--y:34%"><span class="zn-in" style="--d:-4.5s"><i style="--c:#FFD34D"></i>Recording · 00:42:17</span></span>
+      </div>
+      <div class="zen-veil" aria-hidden="true"></div>
+      <div class="zen-core">
+        <div class="zen-breath" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="eyebrow">Zen Mode</p>
+        <h2>Everything else<br><span class="grad">falls away.</span></h2>
+        <p class="sub">Press <kbd>⌃</kbd><kbd>⌘</kbd><kbd>J</kbd> and it's just you and the page. Breathe in as the ring grows.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENTO ============ -->
+  <section id="more" class="bento-sec">
+    <div class="sec-head">
+      <p class="eyebrow pink">And so much more</p>
+      <h2>Built for how you<br>actually study.</h2>
+    </div>
+    <div class="bento">
+      <article class="b b-widget span2">
+        <div class="widget">
+          <div class="w-top"><svg><use href="#star"/></svg>Study</div>
+          <p class="w-big">12</p><p class="w-s">cards due</p>
+          <div class="w-next"><span>Next on Canvas</span><b>Essay draft · Thu</b></div>
+          <div class="w-btns"><i>Review</i><i>Record</i><i>Ask</i></div>
+        </div>
+        <div class="b-txt"><h3>Widgets</h3><p>Cards due, your next Canvas deadline and quick actions, right on your desktop.</p></div>
+      </article>
+      <article class="b b-siri">
+        <div class="siri-orb"></div>
+        <div class="siri-say"><span>"Quiz me"</span><span>"What's due?"</span><span>"Start recording lecture"</span><span>"Flashcards due"</span></div>
+        <div class="b-txt"><h3>Siri &amp; Shortcuts</h3><p>Ask, review and record by voice.</p></div>
+      </article>
+      <article class="b b-canvas">
+        <div class="lms"><span class="lms-dot"></span><b>Canvas</b><em>Lab report</em><span class="lms-due">Due Fri · synced to Calendar</span></div>
+        <div class="b-txt"><h3>Canvas, Drive &amp; OneDrive</h3><p>Browse and import coursework, with due dates synced to Calendar.</p></div>
+      </article>
+      <article class="b b-chess">
+        <div class="board" id="board"></div>
+        <div class="b-txt"><h3>Chess against Stockfish 19</h3><p>400 to 3190 Elo, with pieces in Liquid Glass.</p></div>
+      </article>
+      <article class="b b-lock">
+        <div class="lock"><svg viewBox="0 0 48 48"><rect x="9" y="21" width="30" height="22" rx="6"/><path d="M16 21v-6a8 8 0 0116 0v6"/></svg></div>
+        <div class="b-txt"><h3>Encrypted notes</h3><p>AES-GCM with a 256-bit key kept in your keychain.</p></div>
+      </article>
+      <article class="b b-clip span2">
+        <div class="clip">
+          <div class="clip-sel"><span>∫₀¹ x² dx = ⅓</span></div>
+          <div class="clip-out"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd><code>\int_0^1 x^2\,dx = \frac{1}{3}</code></div>
+        </div>
+        <div class="b-txt"><h3>Clip maths from the screen</h3><p>Drag over an equation anywhere and it becomes LaTeX, read on-device.</p></div>
+      </article>
+      <article class="b b-link">
+        <div class="tlink"><span class="tl-url">youtube.com/watch?v=…</span><div class="tl-bar"><i></i></div><div class="tl-out"><em>Key points</em><em>Flashcards</em><em>Transcript</em></div></div>
+        <div class="b-txt"><h3>Transcribe Link</h3><p>Paste a video, podcast or audio link to get notes, flashcards and a transcript.</p></div>
+      </article>
+      <article class="b b-keys span2">
+        <div class="kb"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></div>
+        <div class="b-txt"><h3>Made for the keyboard</h3><p>Record from any app. ⌃⌥Space opens the Scratchpad, ⌃⌘J enters Zen Mode.</p></div>
+      </article>
+      <article class="b b-spot">
+        <div class="spot"><span class="spot-q">photosynthesis</span><span class="spot-r"><svg><use href="#star"/></svg>Light reactions · Note</span><span class="spot-r"><svg><use href="#star"/></svg>Lecture 4 · Transcript</span></div>
+        <div class="b-txt"><h3>Spotlight</h3><p>Subjects, decks, notes and transcripts, searchable from anywhere.</p></div>
+      </article>
+    </div>
+  </section>
+
+
+  <!-- ============ NUMBERS (odometers) ============ -->
+  <section class="numbers" id="numbers">
+    <div class="num-grid">
+      <div class="num"><div class="odo" data-to="0"></div><p>bytes sent anywhere by default. Everything runs on your Mac.</p></div>
+      <div class="num"><div class="odo" data-to="256" data-suffix="-bit"></div><p>AES-GCM key for encrypted notes, kept in your keychain.</p></div>
+      <div class="num"><div class="odo" data-to="12"></div><p>Gradient Studio presets, blended in OKLab.</p></div>
+      <div class="num"><div class="odo" data-to="3190"></div><p>Elo, when Stockfish 19 stops holding back.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ ENGINES MARQUEE ============ -->
+  <section class="engines">
+    <div class="sec-head center">
+      <p class="eyebrow yellow">AI engines</p>
+      <h2>Choose your engine.</h2>
+      <p class="sub">Run on your Mac with Apple Intelligence or llama.cpp on Metal, or bring your own key. You can switch at any time from the composer.</p>
+    </div>
+    <div class="marquee"><div class="mq-row" id="mq1"></div></div>
+    <div class="marquee rev"><div class="mq-row" id="mq2"></div></div>
+  </section>
+
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="faq">
+    <div class="faq-head">
+      <p class="eyebrow violet">Questions</p>
+      <h2 class="reveal-words">Good <span class="grad">questions.</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>What do I need to run Eminence?</span><i aria-hidden="true"></i></button>
+        <div class="faq-a"><div><p>A Mac with Apple Silicon, running macOS 27 or later.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>Does my work ever leave my Mac?</span><i aria-hidden="true"></i></button>
+        <div class="faq-a"><div><p>Not by default. Transcription, dictation, text recognition, search, image generation and the language models all run locally. Nothing is sent anywhere unless you pick a cloud engine or turn on web search.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>Do I need an API key?</span><i aria-hidden="true"></i></button>
+        <div class="faq-a"><div><p>No. Eminence runs on Apple Intelligence or llama.cpp on Metal straight away. If you want to, you can bring your own key for Anthropic, OpenAI or Gemini and switch from the composer at any time.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>What kinds of files can it read?</span><i aria-hidden="true"></i></button>
+        <div class="faq-a"><div><p>PDFs, scanned pages, slides, Word files, notes and lecture transcripts. Link a folder and Eminence reads all of it, then answers with the page it came from.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>Does it work with Canvas?</span><i aria-hidden="true"></i></button>
+        <div class="faq-a"><div><p>Yes. Browse and import coursework from Canvas, Google Drive and OneDrive, with due dates synced to Calendar.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>Why does macOS warn me the first time I open it?</span><i aria-hidden="true"></i></button>
+        <div class="faq-a"><div><p>Builds aren't notarised yet. Go to System Settings ▸ Privacy &amp; Security and click <b>Open Anyway</b>. You only need to do this once.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOWNLOAD ============ -->
+  <section id="download" class="download">
+    <div class="aurora soft" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+    <div class="dl-star" aria-hidden="true">
+      <div class="dl-glow"></div>
+      <svg class="dl-main"><use href="#star"/></svg>
+      <div class="orbit o1"><svg><use href="#star"/></svg></div>
+      <div class="orbit o2"><svg><use href="#star"/></svg></div>
+      <div class="orbit o3"><svg><use href="#star"/></svg></div>
+    </div>
+    <h2 class="dl-h">Your best semester<br><span class="grad">starts here.</span></h2>
+    <div class="cta-row">
+      <span class="em-dl"><a class="btn primary em-dl-main" href="https://github.com/SkillzNoLogic/eminence-releases/releases/download/v1.2/Eminence-1.2.dmg">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download for Mac</a><button class="btn primary em-dl-more" type="button" aria-label="All download options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="em-dl-menu" role="menu"><span class="em-dl-hd">All downloads</span><a class="em-dl-i" role="menuitem" href="https://github.com/SkillzNoLogic/eminence-releases/releases/download/v1.2/Eminence-1.2.dmg"><b>Mac · Apple Silicon</b><em>.dmg</em></a><a class="em-dl-i" role="menuitem" href="https://github.com/SkillzNoLogic/eminence-releases/releases/download/v1.2/Eminence-1.2.pkg"><b>Mac · Apple Silicon</b><em>.pkg installer</em></a></span></span>
+    </div>
+    <p class="fine"><a href="https://github.com/SkillzNoLogic/eminence-releases/releases/download/v1.2/Eminence-1.2.dmg" data-em-ext="dmg">.dmg</a> and <a href="https://github.com/SkillzNoLogic/eminence-releases/releases/download/v1.2/Eminence-1.2.pkg" data-em-ext="pkg">.pkg</a> · macOS 27 or later · Apple Silicon</p>
+    <p class="note">Builds aren't notarised yet, so the first time you open Eminence, go to System Settings ▸ Privacy &amp; Security and click <b>Open Anyway</b>.</p>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <a class="brand" href="#top"><svg><use href="#star"/></svg><span>Eminence</span></a>
+      <nav>
+        <a href="https://github.com/SkillzNoLogic/eminence-releases/releases">Releases</a>
+        <a href="#private">Privacy</a>
+        <a href="?" id="replay">Replay intro</a>
+      </nav>
+      <p>© 2026 Eminence. Made for students, on a Mac.</p>
+    </div>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/main.js"></script>
+<script src="js/intro.js"></script>
+<script>
+  /* Theme toggle, same spot as the BlackLemon Studios nav. */
+  (function () {
+    var b = document.getElementById('themeBtn'), d = document.documentElement;
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var light = d.getAttribute('data-theme') !== 'light';
+      if (light) d.setAttribute('data-theme', 'light'); else d.removeAttribute('data-theme');
+      try { localStorage.setItem('eminence_theme', light ? 'light' : 'dark'); } catch (e) {}
+    });
+  })();
+</script>
+<script src="../assets/downloads.js?v=4"></script>
+<script>
+  /* Eminence downloads: always the latest release (SkillzNoLogic/eminence-releases), with every installer in the dropdown.
+     The links above are the fallback if GitHub can't be reached. Eminence is a Mac app for Apple Silicon. */
+  (function () {
+    if (!window.BLDownloads) return;
+    var SRC = [{ url: 'https://github.com/SkillzNoLogic/eminence-releases/releases/latest', os: 'mac', arch: 'arm' }];
+    function mb(b) { return b ? Math.max(1, Math.round(b / 1e6)) + ' MB' : ''; }
+    var wraps = [].slice.call(document.querySelectorAll('.em-dl'));
+    function close(except) { wraps.forEach(function (w) { if (w !== except) { w.classList.remove('open'); w.querySelector('.em-dl-more').setAttribute('aria-expanded', 'false'); } }); }
+    wraps.forEach(function (w) {
+      var more = w.querySelector('.em-dl-more');
+      more.addEventListener('click', function (e) {
+        e.stopPropagation(); close(w);
+        var r = w.getBoundingClientRect(), on = !w.classList.contains('open');
+        w.classList.toggle('up', innerHeight - r.bottom < 260 && r.top > 260);
+        w.classList.toggle('open', on); more.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      w.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); more.focus(); } });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.em-dl')) close(); });
+    BLDownloads.resolve(SRC).then(function (opts) {
+      var mac = opts.filter(function (o) { return o.os === 'mac'; }); if (!mac.length) return;
+      var main = BLDownloads.pick(mac, { os: 'mac', arch: 'arm' }) || mac[0], ver = main.version;
+      wraps.forEach(function (w) {
+        var a = w.querySelector('.em-dl-main'); a.href = main.url; a.title = main.file + (ver ? ' (' + ver + ')' : '');
+        w.querySelector('.em-dl-menu').innerHTML = '<span class="em-dl-hd">' + (ver ? 'Latest · ' + ver : 'All downloads') + '</span>' + mac.map(function (o) {
+          return '<a class="em-dl-i' + (o === main ? ' rec' : '') + '" role="menuitem" href="' + o.url + '"><b>Mac · Apple Silicon</b><em>.' + o.ext + (o.ext === 'pkg' ? ' installer' : '') + (o.size ? ' · ' + mb(o.size) : '') + '</em></a>';
+        }).join('');
+      });
+      [].forEach.call(document.querySelectorAll('[data-em-ext]'), function (l) {
+        var m = mac.filter(function (o) { return o.ext === l.getAttribute('data-em-ext'); })[0]; if (m) l.href = m.url;
+      });
+    });
+  })();
+</script>
+</body>
+</html>

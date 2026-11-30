@@ -1,0 +1,17 @@
+{
+  "name": "Waveform.",
+  "type": "website",
+  "font": "Satoshi",
+  "accent": "#d9b064",
+  "status": "Available Now",
+  "tagline": "Call anyone, right from your browser — no app required.",
+  "ui": "waveform",
+  "disclaimer": "",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "url": "https://blwaveform.vercel.app/",
+  "button": "Open Waveform."
+}

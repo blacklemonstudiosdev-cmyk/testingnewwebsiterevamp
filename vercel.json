@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/products.js": {
+      "includeFiles": "{Inside/**,blogs/**,legal/**,Footer/**,data/reviews.json}"
+    }
+  }
+}
