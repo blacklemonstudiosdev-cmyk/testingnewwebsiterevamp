@@ -3,7 +3,7 @@ window.BLACKLEMON_DATA = {
     "zoom": "Inside/Zoom.jpg",
     "lemon": "Inside/lemon.jpg",
     "logo": "Inside/logo.png",
-    "featured": "almandinepc"
+    "featured": "lemon-studio"
   },
   "products": [
     {
@@ -509,7 +509,7 @@ window.BLACKLEMON_DATA = {
       "counter": {
         "baseline": 92,
         "anchor": 135,
-        "downloads": 101
+        "downloads": 104
       },
       "content": [
         {
@@ -967,6 +967,22 @@ window.BLACKLEMON_DATA = {
   ],
   "reviews": [
     {
+      "title": "Miguel",
+      "rating": 5,
+      "product": "",
+      "review": "Good app For me and my brother Tyrone",
+      "nickname": "Miguel",
+      "date": "2026-11-29T23:05:56.128Z"
+    },
+    {
+      "title": "good",
+      "rating": 5,
+      "product": "",
+      "review": "good",
+      "nickname": "good",
+      "date": "2026-11-29T21:48:34.343Z"
+    },
+    {
       "title": "amazing",
       "rating": 5,
       "product": "",
@@ -976,8 +992,8 @@ window.BLACKLEMON_DATA = {
     }
   ],
   "reviewStats": {
-    "count": 1,
-    "sum": 5,
+    "count": 3,
+    "sum": 15,
     "average": 5.0
   },
   "events": [],
