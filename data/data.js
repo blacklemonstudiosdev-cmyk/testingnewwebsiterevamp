@@ -120,7 +120,7 @@ window.BLACKLEMON_DATA = {
       "counter": {
         "baseline": 1,
         "anchor": 21,
-        "downloads": 6
+        "downloads": 7
       },
       "content": [
         {
