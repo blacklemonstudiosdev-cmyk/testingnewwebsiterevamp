@@ -119,7 +119,7 @@ window.BLACKLEMON_DATA = {
       "windows": "https://github.com/blacklemonstudiosdev-cmyk/Almandine-Windows/releases/download/v1.28.0/Almandine-PC-1.28.0-x64-Setup.exe",
       "counter": {
         "baseline": 4,
-        "anchor": null,
+        "anchor": 38,
         "downloads": 4
       },
       "content": [
@@ -508,7 +508,7 @@ window.BLACKLEMON_DATA = {
       "windows": "https://github.com/blacklemonstudiosdev-cmyk/Nexus-Windows/releases/download/v1.4.0/Nexus-1.4.0-x64.exe",
       "counter": {
         "baseline": 103,
-        "anchor": null,
+        "anchor": 174,
         "downloads": 103
       },
       "content": [
@@ -850,7 +850,7 @@ window.BLACKLEMON_DATA = {
       "slug": "thelastkeeping",
       "name": "The Last Keeping",
       "type": "website",
-      "font": "Britney-Variable",
+      "font": "Aldremere-Regular",
       "fontWeight": "",
       "accent": "#1b1b1b",
       "status": "Coming Soon",
@@ -864,7 +864,7 @@ window.BLACKLEMON_DATA = {
       "ui": "default",
       "page": "",
       "headerDark": true,
-      "fontFile": "Inside/products/thelastkeeping/Britney-Variable.ttf",
+      "fontFile": "Inside/products/thelastkeeping/Aldremere-Regular.ttf",
       "url": "",
       "button": "",
       "content": [
@@ -996,7 +996,12 @@ window.BLACKLEMON_DATA = {
     "sum": 15,
     "average": 5.0
   },
-  "events": [],
+  "events": [
+    {
+      "type": "image",
+      "src": "Inside/events/event.png"
+    }
+  ],
   "greeting": {
     "text": "Apps and Websites built to suit you.\nEvery product we make is designed to suit everyone and have its own distinct visual identity.",
     "logo": "Inside/logo.png"
