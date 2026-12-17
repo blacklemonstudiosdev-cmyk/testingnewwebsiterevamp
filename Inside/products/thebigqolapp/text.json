@@ -1,0 +1,17 @@
+{
+  "name": "The BIG QoL App",
+  "type": "website",
+  "font": "Boska",
+  "accent": "#9caf88",
+  "status": "Coming Soon",
+  "tagline": "Every quality-of-life tweak you've ever wanted, in one place.",
+  "ui": "thebigqolapp",
+  "disclaimer": "Coming soon.",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "url": "",
+  "button": ""
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Almandine PC",
+  "type": "app",
+  "font": "Boska",
+  "accent": "#6e1f3a",
+  "status": "Available Now",
+  "tagline": "A private AI that runs entirely on your machine — no cloud, no compromise.",
+  "ui": "chat",
+  "disclaimer": "",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "fontWeight": 200,
+  "mac": {
+    "silicon": "https://github.com/blacklemonstudiosdev-cmyk/Almandine-Silicon/releases/download/v1.28.0/Almandine-PC-1.28.0-arm64.dmg",
+    "intel": "https://github.com/blacklemonstudiosdev-cmyk/Almandine-Intel/releases/download/v1.28.0/Almandine-PC-1.28.0-x64.dmg"
+  },
+  "windows": "https://github.com/blacklemonstudiosdev-cmyk/Almandine-Windows/releases/download/v1.28.0/Almandine-PC-1.28.0-x64-Setup.exe"
+}
