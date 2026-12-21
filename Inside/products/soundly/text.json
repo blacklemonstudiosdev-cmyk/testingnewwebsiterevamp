@@ -1,0 +1,20 @@
+{
+  "name": "Soundly",
+  "type": "app",
+  "font": "Satoshi",
+  "accent": "#7fc4ff",
+  "status": "Available Now",
+  "tagline": "Volume control, reimagined as a dial you'll enjoy turning.",
+  "ui": "soundly",
+  "disclaimer": "On macOS: right-click the app and choose Open on first launch.",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "mac": {
+    "silicon": "https://github.com/blacklemonstudiosdev-cmyk/soundlymac/releases/download/v1.0/Soundly-1.0.dmg",
+    "intel": ""
+  },
+  "windows": "https://github.com/blacklemonstudiosdev-cmyk/soundlywin/releases/download/rtdfyukhlj%3B/Soundly.exe"
+}
