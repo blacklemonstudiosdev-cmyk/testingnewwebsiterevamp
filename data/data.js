@@ -502,14 +502,14 @@ window.BLACKLEMON_DATA = {
       "headerDark": true,
       "fontFile": "",
       "mac": {
-        "silicon": "https://github.com/blacklemonstudiosdev-cmyk/Nexus-Silicon/releases/download/v2.1.0/Nexus-2.1.0-arm64.dmg",
+        "silicon": "https://github.com/blacklemonstudiosdev-cmyk/Nexus-Silicon/releases/download/v2.1.0/Nexus-2.1.0-arm64.dmgnpm",
         "intel": "https://github.com/blacklemonstudiosdev-cmyk/Nexus-Intel/releases/download/v2.1.0/Nexus-2.1.0-x64.dmg"
       },
       "windows": "https://github.com/blacklemonstudiosdev-cmyk/Nexus-Windows/releases/download/v2.1.0/Nexus-2.1.0-x64.exe",
       "counter": {
         "baseline": 105,
         "anchor": 58,
-        "downloads": 105
+        "downloads": 122
       },
       "content": [
         {
@@ -602,9 +602,9 @@ window.BLACKLEMON_DATA = {
       },
       "windows": "https://github.com/blacklemonstudiosdev-cmyk/soundlywin/releases/download/rtdfyukhlj%3B/Soundly.exe",
       "counter": {
-        "baseline": 0,
+        "baseline": 2,
         "anchor": 5,
-        "downloads": 0
+        "downloads": 4
       },
       "content": []
     },
