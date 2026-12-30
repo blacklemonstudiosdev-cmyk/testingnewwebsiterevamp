@@ -1,0 +1,17 @@
+{
+  "name": "Mosaic",
+  "type": "website",
+  "font": "Chillax",
+  "accent": "#ee7b37",
+  "status": "Coming Soon",
+  "tagline": "A fast, clean browser that gets out of your way.",
+  "ui": "mosaic",
+  "disclaimer": "Coming soon.",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "url": "",
+  "button": ""
+}

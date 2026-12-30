@@ -1,0 +1,17 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/products.js": {
+      "includeFiles": "{Inside/**,blogs/**,legal/**,Footer/**,data/reviews.json,data/data.js}"
+    },
+    "api/sitemap.js": {
+      "includeFiles": "{Inside/**,blogs/**,legal/**,Footer/**,data/reviews.json,data/data.js,api/products.js}"
+    }
+  },
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/eminence", "destination": "/eminence/index.html" },
+    { "source": "/((?!api/)[^.]*)", "destination": "/index.html" }
+  ]
+}

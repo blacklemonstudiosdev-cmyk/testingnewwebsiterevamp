@@ -1,0 +1,428 @@
+/* nexus page styles, scoped under .app-nexus
+   "Your desktop OS": purple gradient, Silkscreen pixel type, chunky retro windows and stepped motion. */
+
+/* ---------- shared bits ---------- */
+.app-nexus .nx-px{width:20px;height:20px;fill:currentColor;flex:none;display:block}
+.app-nexus button{font:inherit;color:inherit}
+.app-nexus button:focus-visible,.app-nexus .nx-calc:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
+.app-nexus .nx-head{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+.app-nexus .nx-head.center{text-align:center}
+.app-nexus .nx-head.center .p2-sub{margin-left:auto;margin-right:auto}
+.app-nexus .nx-eb{font-family:var(--tf);font-size:clamp(12px,1vw,14px);letter-spacing:.06em;text-transform:uppercase;color:var(--c3);margin:0 0 16px;min-height:1.3em}
+.app-nexus h2.nx-h{font-family:var(--tf);font-weight:400;font-size:clamp(30px,4.6vw,66px);line-height:1.1;letter-spacing:0}
+.app-nexus h2.nx-h .rw{padding-bottom:.08em;margin-bottom:-.08em}
+.app-nexus h2.nx-h .gradx,.app-nexus .nx-cta-h .gradx{background-image:linear-gradient(100deg,var(--c2),var(--c3))}
+.app-nexus .nx-sec{position:relative;padding:15vh 0}
+.app-nexus .nx-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:32px 32px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 45%,#000 25%,transparent 78%)}
+@keyframes nxblink{50%{opacity:0}}
+
+/* ---------- retro window ---------- */
+.app-nexus .nx-win{display:flex;flex-direction:column;background:#120f1d;border:2px solid color-mix(in srgb,var(--c2) 50%,#2a2440);border-radius:8px;overflow:hidden;
+  box-shadow:6px 6px 0 rgba(0,0,0,.55),0 40px 90px -40px rgba(0,0,0,.9);text-align:left}
+.app-nexus .nx-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;flex:none;border-bottom:2px solid rgba(0,0,0,.4);
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 2px,transparent 2px 4px),linear-gradient(90deg,color-mix(in srgb,var(--c1) 75%,#140f24),color-mix(in srgb,var(--c2) 55%,#140f24))}
+.app-nexus .nx-bar b{flex:1;min-width:0;font-family:var(--tf);font-weight:400;font-size:12px;color:#fff;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-nexus .nx-bar-ic .nx-px{width:14px;height:14px;color:#fff}
+.app-nexus .nx-bar-btns{display:flex;gap:4px}
+.app-nexus .nx-bar-btns i{width:10px;height:10px;background:rgba(255,255,255,.22);border:1px solid rgba(0,0,0,.35)}
+.app-nexus .nx-win-body{flex:1;min-height:0;padding:14px;overflow:hidden;position:relative}
+.app-nexus .nx-win.flash{animation:nxflash .9s steps(6)}
+@keyframes nxflash{0%,40%,80%{border-color:#fff;box-shadow:0 0 0 4px var(--c2),6px 6px 0 rgba(0,0,0,.55)}20%,60%,100%{border-color:color-mix(in srgb,var(--c2) 50%,#2a2440)}}
+.app-nexus .nx-btn{font-family:var(--tf);font-size:14px;padding:13px 22px;border-radius:6px;cursor:pointer;border:2px solid transparent;background:var(--grad);color:#120c22;box-shadow:4px 4px 0 rgba(0,0,0,.55);transition:transform .12s steps(2),box-shadow .12s steps(2)}
+.app-nexus .nx-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 rgba(0,0,0,.55)}
+.app-nexus .nx-btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border-color:rgba(255,255,255,.18)}
+.app-nexus .nx-btn.sm{padding:9px 14px;font-size:12px}
+
+/* ================= HERO: the desktop ================= */
+.app-nexus .nx-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;padding:120px var(--gut) 150px;text-align:center}
+.app-nexus .nx-wall{position:absolute;inset:0;z-index:-1}
+.app-nexus .nx-wall .aurora{inset:-20%;opacity:.8;filter:blur(90px) saturate(1.3)}
+.app-nexus .nx-wall .aurora i,.app-nexus .nx-cta>.aurora i{mix-blend-mode:screen}
+.app-nexus .nx-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,.25) 0%,rgba(0,0,0,.35) 50%,rgba(0,0,0,.72) 82%,var(--bg) 100%)}
+.app-nexus .nx-hero-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:1040px}
+.app-nexus .nx-badge{margin:0 auto 6px}
+.app-nexus .nx-title{font-size:clamp(60px,12.5vw,196px);line-height:1;margin:0 0 22px;font-weight:700;letter-spacing:0;text-transform:uppercase}
+.app-nexus .nx-title .gradx{display:inline-block;padding:0 .04em}
+.app-nexus .nx-icons{position:absolute;left:var(--gut);top:132px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.app-nexus .nx-sc{display:flex;flex-direction:column;align-items:center;gap:7px;width:84px;padding:8px 4px;border-radius:8px;background:none;border:2px solid transparent;cursor:pointer;transition:background .2s steps(2),border-color .2s steps(2)}
+.app-nexus .nx-sc .nx-px{width:42px;height:42px;padding:8px;box-sizing:content-box;color:var(--c3);background:rgba(18,14,32,.7);border:2px solid rgba(255,255,255,.12);border-radius:8px;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.app-nexus .nx-sc span{font-family:var(--tf);font-size:10.5px;color:#fff;text-shadow:0 1px 0 #000}
+.app-nexus .nx-sc:hover{background:color-mix(in srgb,var(--c2) 18%,transparent);border-color:color-mix(in srgb,var(--c2) 50%,transparent)}
+.app-nexus .nx-clockw{position:absolute;right:var(--gut);top:132px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;padding:14px 18px;border-radius:8px;background:rgba(14,10,28,.6);border:2px solid rgba(255,255,255,.12);box-shadow:4px 4px 0 rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.app-nexus .nx-clock-t{font-family:var(--tf);font-size:42px;line-height:1;color:#fff}
+.app-nexus .nx-clock-d{font-family:var(--tf);font-size:11px;margin-top:8px;color:var(--c3);text-transform:uppercase}
+.app-nexus .nx-dock{position:absolute;left:0;right:0;bottom:26px;margin:0 auto;width:max-content;max-width:calc(100% - 2 * var(--gut));z-index:3;display:flex;gap:6px;padding:9px;border-radius:14px;
+  background:rgba(18,14,32,.66);border:2px solid rgba(255,255,255,.12);box-shadow:6px 6px 0 rgba(0,0,0,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.app-nexus .nx-dk{position:relative;width:44px;height:44px;flex:none;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--c3);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c2) 30%,#1b1530),#141022);border:2px solid rgba(255,255,255,.08);transition:transform .22s steps(3),border-color .2s}
+.app-nexus .nx-dk .nx-px{width:22px;height:22px}
+.app-nexus .nx-dk:hover,.app-nexus .nx-dk:focus-visible{transform:translateY(-10px) scale(1.25);border-color:var(--c2);z-index:2}
+.app-nexus .nx-tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--tf);font-size:10px;padding:5px 8px;border-radius:5px;background:#0c0a14;border:1px solid var(--line);color:#fff;opacity:0;pointer-events:none;transition:opacity .15s steps(2)}
+.app-nexus .nx-dk:hover .nx-tip,.app-nexus .nx-dk:focus-visible .nx-tip{opacity:1}
+
+/* ================= PLAN: windows open as you scroll ================= */
+.app-nexus .nx-plan{position:relative;height:520vh}
+.app-nexus .nx-plan-sticky{position:sticky;top:0;height:100vh;height:100svh;max-width:1340px;margin:0 auto;padding:96px var(--gut) 40px;display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
+.app-nexus .nx-plan .nx-h{font-size:clamp(28px,3.6vw,54px)}
+.app-nexus .nx-steps{position:relative;min-height:190px;margin-top:34px}
+.app-nexus .nx-step{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(18px);transition:opacity .3s steps(3),transform .4s steps(4);pointer-events:none}
+.app-nexus .nx-step.on{opacity:1;transform:none;pointer-events:auto}
+.app-nexus .nx-step-n{font-family:var(--tf);font-size:12px;color:var(--muted)}
+.app-nexus .nx-step h3{display:flex;align-items:center;gap:12px;font-family:var(--tf);font-weight:400;font-size:clamp(22px,2.3vw,32px);margin:10px 0;color:#fff}
+.app-nexus .nx-step h3 .nx-px{width:28px;height:28px;color:var(--c3)}
+.app-nexus .nx-step p{margin:0;max-width:26em;color:var(--muted);font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+.app-nexus .nx-dots{display:flex;gap:8px;margin-top:14px}
+.app-nexus .nx-dots i{width:24px;height:6px;background:rgba(255,255,255,.12);transition:background .2s steps(2)}
+.app-nexus .nx-dots i.on{background:var(--c2)}
+.app-nexus .nx-desk{position:relative;height:min(70vh,620px);border-radius:14px;border:2px solid rgba(255,255,255,.08);overflow:hidden;
+  background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,radial-gradient(ellipse at 70% 20%,color-mix(in srgb,var(--c2) 30%,#0d0a18),#0a0812 75%)}
+.app-nexus .nx-desk .nx-win{position:absolute;opacity:0;transform:scale(.3);transition:opacity .25s steps(3),transform .4s steps(5),filter .3s;pointer-events:none}
+.app-nexus .nx-desk .nx-win.open{opacity:1;transform:none;pointer-events:auto;filter:brightness(.62) saturate(.8)}
+.app-nexus .nx-desk .nx-win.front{z-index:6;filter:none;box-shadow:6px 6px 0 rgba(0,0,0,.55),0 0 0 2px color-mix(in srgb,var(--c3) 40%,transparent),0 30px 90px -20px var(--glow)}
+.app-nexus .nx-desk .w0{left:4%;top:5%;width:64%;height:56%;transform-origin:20% 20%}
+.app-nexus .nx-desk .w1{left:42%;top:15%;width:52%;height:50%;transform-origin:70% 30%}
+.app-nexus .nx-desk .w2{left:50%;top:4%;width:46%;transform-origin:90% 0}
+.app-nexus .nx-desk .w3{left:5%;top:55%;width:42%;height:40%;transform-origin:10% 90%}
+.app-nexus .nx-desk .w4{left:44%;top:58%;width:52%;height:37%;transform-origin:90% 90%}
+/* timetable */
+.app-nexus .nx-tt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;height:100%}
+.app-nexus .nx-tt-col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.app-nexus .nx-tt-col b{font-family:var(--tf);font-weight:400;font-size:11px;color:var(--muted);text-align:center}
+.app-nexus .nx-tt-col span{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px;border-radius:4px;font-size:12px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  opacity:0;transform:scale(.5);transition:opacity .2s steps(2),transform .3s steps(3);transition-delay:calc(var(--i) * 25ms)}
+.app-nexus .w0.open .nx-tt-col span{opacity:1;transform:none}
+.app-nexus .nx-tt .s0{background:color-mix(in srgb,var(--c2) 70%,#000);color:#fff}
+.app-nexus .nx-tt .s1{background:color-mix(in srgb,var(--c3) 75%,#1a1430);color:#140f22}
+.app-nexus .nx-tt .s2{background:color-mix(in srgb,var(--c1) 85%,#000);color:#fff}
+.app-nexus .nx-tt .free{border:1px dashed rgba(255,255,255,.16);color:var(--muted);font-weight:400}
+/* tasks */
+.app-nexus .nx-tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.app-nexus .nx-tasks li{display:flex;align-items:center;gap:12px;font-size:15px}
+.app-nexus .nx-tasks li i{width:18px;height:18px;flex:none;border:2px solid rgba(255,255,255,.35);border-radius:3px;position:relative;transition:background .15s steps(2),border-color .15s steps(2)}
+.app-nexus .nx-tasks li.done i{background:var(--c2);border-color:var(--c2)}
+.app-nexus .nx-tasks li.done i::after{content:"";position:absolute;left:3px;top:3px;width:8px;height:8px;background:#fff}
+.app-nexus .nx-tasks li span{transition:color .2s steps(2)}
+.app-nexus .nx-tasks li.done span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+/* reminders */
+.app-nexus .nx-toasts{display:flex;flex-direction:column;gap:8px}
+.app-nexus .nx-toast{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;background:#1c1631;border:1px solid rgba(255,255,255,.1);opacity:0;transform:translateX(40px);transition:opacity .2s steps(2),transform .35s steps(4)}
+.app-nexus .nx-toast.in{opacity:1;transform:none}
+.app-nexus .nx-toast .nx-px{width:22px;height:22px;color:var(--c3)}
+.app-nexus .nx-toast b{display:block;font-size:14.5px}
+.app-nexus .nx-toast span{font-family:var(--tf);font-size:10.5px;color:var(--muted)}
+/* countdown */
+.app-nexus .nx-cd{height:100%;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.app-nexus .nx-cd-k{font-family:var(--tf);font-size:11px;color:var(--muted);text-transform:uppercase}
+.app-nexus .nx-cd-n{display:flex;align-items:baseline;gap:10px}
+.app-nexus .nx-cd-n b{font-family:var(--tf);font-weight:400;font-size:clamp(40px,4.4vw,64px);line-height:1;background:linear-gradient(180deg,#fff,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.app-nexus .nx-cd-n em{font-style:normal;font-family:var(--tf);font-size:14px;color:#fff}
+.app-nexus .nx-cd-bar{height:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.app-nexus .nx-cd-bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--c2) 0 8px,var(--c3) 8px 10px);transform-origin:0 50%;transform:scaleX(.35)}
+/* goals */
+.app-nexus .nx-goals{height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.app-nexus .nx-goal span{display:block;font-size:13.5px;margin-bottom:5px}
+.app-nexus .nx-goal i{display:block;height:10px;background:rgba(255,255,255,.08);position:relative}
+.app-nexus .nx-goal i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--grad);transition:width .8s steps(8)}
+.app-nexus .w4.open .nx-goal i::after{width:var(--w)}
+
+/* ================= FOCUS + TIMERS ================= */
+.app-nexus .nx-focus-in{max-width:1180px;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.app-nexus .nx-focus-copy .nx-head{padding:0}
+.app-nexus .nx-ringwrap{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+.app-nexus .nx-ringwrap::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c2) 28%,transparent),transparent 70%)}
+.app-nexus .nx-ring{position:relative;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.app-nexus .nx-ring-bg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:18}
+.app-nexus .nx-ring-fg{fill:none;stroke:url(#nxRingG);stroke-width:18;filter:drop-shadow(0 0 10px var(--glow))}
+.app-nexus .nx-ticks rect{fill:rgba(255,255,255,.28)}
+.app-nexus .nx-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.app-nexus .nx-ring-k,.app-nexus .nx-ring-s{font-family:var(--tf);font-size:13px;color:var(--muted);text-transform:uppercase}
+.app-nexus .nx-time{font-family:var(--tf);font-weight:400;font-size:clamp(48px,6vw,84px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.app-nexus .nx-ringwrap.run .nx-ring-s{color:#3fd17a}
+.app-nexus .nx-ringwrap.done .nx-time{color:var(--c3);animation:nxblink 1s steps(2) 4}
+.app-nexus .nx-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.app-nexus .nx-pre{font-family:var(--tf);font-size:13px;padding:10px 14px;border-radius:6px;cursor:pointer;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.14);transition:border-color .15s steps(2),background .15s steps(2)}
+.app-nexus .nx-pre.on{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 22%,transparent)}
+.app-nexus .nx-tbtns{display:flex;gap:12px;margin-top:16px}
+.app-nexus .nx-minis{display:grid;gap:16px;margin-top:38px}
+.app-nexus .nx-mini{display:flex;gap:14px;align-items:flex-start}
+.app-nexus .nx-mini .nx-px{width:30px;height:30px;color:var(--c3);margin-top:2px}
+.app-nexus .nx-mini b{display:block;font-family:var(--tf);font-weight:400;font-size:15px;margin-bottom:4px}
+.app-nexus .nx-mini span{color:var(--muted);font-size:15.5px;line-height:1.5}
+
+/* ================= THINK + WRITE ================= */
+.app-nexus .nx-wwrap{max-width:1100px;margin:8vh auto 0;padding:0 var(--gut)}
+.app-nexus .nx-big .nx-win-body{padding:0}
+.app-nexus .nx-editor{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:380px}
+.app-nexus .nx-tabs{display:flex;flex-direction:column;gap:4px;padding:12px;background:rgba(255,255,255,.025);border-right:2px solid rgba(255,255,255,.06)}
+.app-nexus .nx-tab{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:6px;cursor:pointer;background:none;border:2px solid transparent;color:var(--muted);font-family:var(--tf);font-size:12px;text-align:left;white-space:nowrap;transition:background .15s steps(2),color .15s steps(2)}
+.app-nexus .nx-tab .nx-px{width:18px;height:18px}
+.app-nexus .nx-tab:hover{color:#fff}
+.app-nexus .nx-tab.on{background:color-mix(in srgb,var(--c2) 22%,transparent);border-color:color-mix(in srgb,var(--c2) 45%,transparent);color:#fff}
+.app-nexus .nx-tab.on .nx-px{color:var(--c3)}
+.app-nexus .nx-pane{padding:24px 28px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.app-nexus .nx-pane-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px dashed rgba(255,255,255,.1)}
+.app-nexus .nx-pane-t{font-size:clamp(20px,2vw,26px);font-weight:700}
+.app-nexus .nx-pane-d{font-family:var(--tf);font-size:11px;color:var(--c3);text-transform:uppercase;white-space:nowrap}
+.app-nexus .nx-pane-b{font-size:17px;line-height:1.7;color:rgba(255,255,255,.88)}
+.app-nexus .nx-pane-b ul{margin:0;padding:0;list-style:none}
+.app-nexus .nx-pane-b li{min-height:1.7em;padding-left:22px;position:relative}
+.app-nexus .nx-pane-b li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--c3)}
+.app-nexus .nx-pane-b li:empty::before{opacity:.25}
+.app-nexus .nx-txt{margin:0}
+.app-nexus .nx-tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.app-nexus .nx-tb>*{padding:5px 10px;border-radius:5px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font-size:13px;line-height:1.4;color:#fff}
+.app-nexus .nx-tb>b{background:color-mix(in srgb,var(--c2) 30%,transparent);border-color:var(--c2)}
+.app-nexus .k-writing .nx-txt{font-family:Georgia,'Times New Roman',serif;font-size:19px}
+.app-nexus .nx-chips{display:flex;flex-wrap:wrap;gap:10px}
+.app-nexus .nx-chips span{padding:9px 13px;border-radius:6px;background:#1d1733;border:2px solid rgba(255,255,255,.1);font-size:15px;rotate:var(--r);opacity:0;transform:scale(.3);transition:opacity .2s steps(2),transform .35s steps(4);transition-delay:calc(var(--i) * 110ms)}
+.app-nexus .nx-chips span:nth-child(3n){border-color:color-mix(in srgb,var(--c2) 60%,transparent)}
+.app-nexus .go .nx-chips span{opacity:1;transform:none}
+.app-nexus .nx-ai{display:flex;flex-direction:column;gap:14px}
+.app-nexus .nx-ai p{margin:0}
+.app-nexus .nx-ai .me{align-self:flex-end;max-width:80%;padding:10px 14px;border-radius:10px 10px 2px 10px;background:var(--grad);color:#120c22;font-weight:600;font-size:15.5px}
+.app-nexus .nx-ai .bot{display:flex;gap:12px;align-items:flex-start;max-width:92%;padding:12px 14px;border-radius:10px 10px 10px 2px;background:#1b1630;border:1px solid rgba(255,255,255,.08);font-size:16px}
+.app-nexus .nx-ai-ic .nx-px{width:20px;height:20px;color:var(--c3);margin-top:4px}
+
+/* ================= TOOLBOX ================= */
+.app-nexus .nx-tgrid{max-width:1180px;margin:8vh auto 0;padding:0 var(--gut);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.app-nexus .t-calc{grid-row:span 2}
+.app-nexus .t-xp{grid-column:span 2}
+/* calculator */
+.app-nexus .nx-calc{display:flex;flex-direction:column;gap:12px;height:100%;outline:none}
+.app-nexus .nx-disp{display:flex;flex-direction:column;align-items:flex-end;padding:12px 14px;border-radius:6px;background:#0a0812;border:2px solid rgba(255,255,255,.08);box-shadow:inset 0 0 30px color-mix(in srgb,var(--c2) 18%,transparent)}
+.app-nexus .nx-disp-h{font-family:var(--tf);font-size:12px;color:var(--muted);min-height:1.3em}
+.app-nexus .nx-disp-v{max-width:100%;overflow:hidden;white-space:nowrap;font-family:var(--tf);font-weight:400;font-size:42px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.app-nexus .nx-disp-v.small{font-size:28px;line-height:1.55}
+.app-nexus .nx-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1}
+.app-nexus .nx-key{min-height:54px;border-radius:6px;cursor:pointer;font-family:var(--tf);font-size:18px;color:#fff;background:#1d1830;border:2px solid rgba(255,255,255,.07);box-shadow:0 4px 0 rgba(0,0,0,.5);transition:background .12s steps(2)}
+.app-nexus .nx-key:hover{background:#262041}
+.app-nexus .nx-key.hit{animation:nxkey .16s steps(2)}
+@keyframes nxkey{50%{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}}
+.app-nexus .nx-key.op{background:color-mix(in srgb,var(--c2) 32%,#1d1830);color:var(--c3)}
+.app-nexus .nx-key.eq{background:var(--grad);color:#120c22}
+.app-nexus .nx-key.fn{color:var(--muted)}
+.app-nexus .nx-key.zero{grid-column:span 2}
+/* flashcards */
+.app-nexus .nx-fc{display:flex;flex-direction:column;gap:14px;height:100%}
+.app-nexus .nx-card{flex:1;display:block;min-height:180px;padding:0;border:0;background:none;cursor:pointer;perspective:900px}
+.app-nexus .nx-card-in{display:block;position:relative;width:100%;height:100%;min-height:180px;transform-style:preserve-3d;transition:transform .5s steps(6)}
+.app-nexus .nx-card.flip .nx-card-in{transform:rotateY(180deg)}
+.app-nexus .nx-card-f,.app-nexus .nx-card-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.app-nexus .nx-card-f{background:linear-gradient(150deg,var(--c2),var(--c1));color:#fff;border:2px solid rgba(255,255,255,.2)}
+.app-nexus .nx-card-b{background:#efeaff;color:#1a1230;transform:rotateY(180deg)}
+.app-nexus .nx-card em{font-style:normal;font-family:var(--tf);font-size:12px;opacity:.7}
+.app-nexus .nx-card b{font-size:19px;line-height:1.3}
+.app-nexus .nx-fc-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.app-nexus .nx-fc-n{font-family:var(--tf);font-size:12px;color:var(--muted)}
+/* games */
+.app-nexus .t-game .nx-win-body{padding:0}
+.app-nexus .nx-game{position:relative;height:100%;min-height:230px;cursor:pointer;overflow:hidden;
+  background:radial-gradient(1px 1px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 70% 12%,#fff,transparent),radial-gradient(1px 1px at 40% 60%,#fff,transparent),radial-gradient(1px 1px at 85% 70%,#fff,transparent),radial-gradient(1px 1px at 25% 85%,#fff,transparent),#07060d}
+.app-nexus .nx-inv{position:absolute;top:16%;left:0;right:0;display:flex;justify-content:center;gap:18px;animation:nxinv 2.4s steps(6) infinite alternate;animation-play-state:paused}
+.app-nexus .nx-inv .nx-px{width:34px;height:34px;color:var(--c3)}
+.app-nexus .nx-inv .b{color:var(--c2)}.app-nexus .nx-inv .c{color:#fff}
+@keyframes nxinv{0%{transform:translateX(-40px)}100%{transform:translateX(40px) translateY(14px)}}
+.app-nexus .nx-ship{position:absolute;bottom:18%;left:50%;margin-left:-15px;animation:nxship 3s steps(10) infinite alternate;animation-play-state:paused}
+.app-nexus .nx-ship .nx-px{width:30px;height:30px;color:#fff}
+@keyframes nxship{0%{transform:translateX(-70px)}100%{transform:translateX(70px)}}
+.app-nexus .nx-game.play .nx-inv,.app-nexus .nx-game.play .nx-ship{animation-play-state:running}
+.app-nexus .nx-press{position:absolute;left:0;right:0;bottom:5%;margin:0;text-align:center;font-family:var(--tf);font-size:12px;color:var(--c3);text-transform:uppercase;animation:nxblink 1s steps(2) infinite}
+.app-nexus .nx-game.play .nx-press{animation:none;color:var(--muted)}
+/* xp */
+.app-nexus .nx-xpw{display:flex;align-items:center;gap:22px;height:100%}
+.app-nexus .nx-lvl{flex:none;width:100px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:var(--grad);color:#120c22;box-shadow:5px 5px 0 rgba(0,0,0,.5)}
+.app-nexus .nx-lvl span{font-family:var(--tf);font-size:13px}
+.app-nexus .nx-lvl b{font-family:var(--tf);font-weight:400;font-size:42px;line-height:1}
+.app-nexus .nx-lvl.lv{animation:nxlv .6s steps(6)}
+@keyframes nxlv{0%,100%{transform:none}30%{transform:scale(1.2) rotate(-6deg)}60%{transform:scale(.92) rotate(4deg)}}
+.app-nexus .nx-xpw-r{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.app-nexus .nx-xpw-r p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
+.app-nexus .nx-xpw-r p b{font-family:var(--tf);font-weight:400;color:var(--c3)}
+.app-nexus .nx-xpbar{width:100%;height:16px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12)}
+.app-nexus .nx-xpbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--c2) 0 12px,var(--c3) 12px 14px);transform-origin:0 50%;transform:scaleX(0);transition:transform .5s steps(8)}
+
+/* ================= DESKTOP WIDGETS ================= */
+.app-nexus .nx-wp{position:relative;width:calc(100% - 2 * var(--gut));max-width:1180px;aspect-ratio:16/9;margin:8vh auto 0;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,#120c2e 0%,#2a1d63 45%,color-mix(in srgb,var(--c2) 70%,#3a2a80) 100%);box-shadow:0 60px 140px -60px var(--glow),8px 8px 0 rgba(0,0,0,.4)}
+.app-nexus .nx-wp-sky{position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 10% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 8%,#fff,transparent),radial-gradient(2px 2px at 55% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 10%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 28%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 35%,#fff,transparent);opacity:.8}
+.app-nexus .nx-wp-hills{position:absolute;left:-4%;right:-4%;bottom:-14%;height:52%;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 85%,#000),#120c24);
+  clip-path:polygon(0 45%,6% 45%,6% 35%,12% 35%,12% 25%,20% 25%,20% 38%,28% 38%,28% 50%,36% 50%,36% 30%,44% 30%,44% 18%,52% 18%,52% 32%,60% 32%,60% 44%,68% 44%,68% 28%,76% 28%,76% 40%,86% 40%,86% 30%,94% 30%,94% 48%,100% 48%,100% 100%,0 100%)}
+.app-nexus .nx-wd{position:absolute;z-index:2;padding:14px 16px;border-radius:10px;color:#fff;text-align:left;background:rgba(14,10,28,.74);border:2px solid rgba(255,255,255,.14);box-shadow:5px 5px 0 rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.app-nexus .nx-wd-k{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-family:var(--tf);font-size:11px;color:var(--c3);text-transform:uppercase}
+.app-nexus .nx-wd-k .nx-px{width:14px;height:14px}
+.app-nexus .wd-clock{left:4%;top:7%}
+.app-nexus .wd-clock b{font-family:var(--tf);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1}
+.app-nexus .wd-cd{right:4%;top:7%;min-width:170px}
+.app-nexus .wd-cd b{display:flex;align-items:baseline;gap:8px;font-family:var(--tf);font-weight:400;font-size:clamp(30px,3.6vw,48px);line-height:1}
+.app-nexus .wd-cd b em{font-style:normal;font-size:13px;color:var(--c3)}
+.app-nexus .wd-cd>span:last-child,.app-nexus .wd-goal>span:last-child{display:block;margin-top:6px;font-size:13px;color:rgba(255,255,255,.7)}
+.app-nexus .wd-task{left:4%;bottom:7%;width:25%}
+.app-nexus .wd-task ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+.app-nexus .wd-task li{display:flex;align-items:center;gap:9px}
+.app-nexus .wd-task li::before{content:"";width:12px;height:12px;flex:none;border:2px solid rgba(255,255,255,.4)}
+.app-nexus .wd-task li.done{color:rgba(255,255,255,.55);text-decoration:line-through}
+.app-nexus .wd-task li.done::before{background:var(--c2);border-color:var(--c2)}
+.app-nexus .wd-goal{right:4%;bottom:7%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.app-nexus .nx-wd-ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#140f26 56%,transparent 57%),conic-gradient(var(--c3) 0 70%,rgba(255,255,255,.1) 0)}
+.app-nexus .nx-wd-ring b{font-family:var(--tf);font-weight:400;font-size:16px}
+.app-nexus .wd-dash{left:31%;top:24%;width:38%;height:54%;padding:0;overflow:hidden;border-color:color-mix(in srgb,var(--c2) 55%,transparent)}
+.app-nexus .nx-dashbar{display:flex;align-items:center;padding:7px 10px;border-bottom:2px solid rgba(0,0,0,.4);background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 75%,#140f24),color-mix(in srgb,var(--c2) 55%,#140f24))}
+.app-nexus .nx-dashbar span{display:flex;align-items:center;gap:8px;font-family:var(--tf);font-size:12px}
+.app-nexus .nx-dashbar .nx-px{width:14px;height:14px}
+.app-nexus .nx-dash-demo{position:absolute;left:12px;right:12px;top:44px;bottom:12px}
+.app-nexus .nx-dash-demo .d-dash .w{background:rgba(255,255,255,.05)}
+
+/* ================= BENTO WALL ================= */
+.app-nexus .nx-wall2{max-width:1240px;margin:8vh auto 0;padding:0 var(--gut);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.app-nexus .nx-tile{position:relative;min-height:168px;padding:20px;border-radius:10px;display:flex;flex-direction:column;gap:8px;opacity:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:2px solid rgba(255,255,255,.07);transition:border-color .2s steps(2),background .2s steps(2)}
+.app-nexus .nx-tile.in{animation:nxwipe .55s steps(8) both}
+@keyframes nxwipe{from{clip-path:inset(0 100% 0 0);opacity:1}to{clip-path:inset(0 0 0 0);opacity:1}}
+.app-nexus .nx-tile:hover{border-color:color-mix(in srgb,var(--c2) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c2) 12%,transparent),rgba(255,255,255,.02))}
+.app-nexus .nx-tile-ic{width:46px;height:46px;margin-bottom:6px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--c2) 22%,transparent);color:var(--c3)}
+.app-nexus .nx-tile-ic .nx-px{width:24px;height:24px}
+.app-nexus .nx-tile h3{font-family:var(--tf);font-weight:400;font-size:17px;color:#fff}
+.app-nexus .nx-tile p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.app-nexus .nx-gl{justify-content:space-between;background:var(--grad);color:#120c22;border-color:transparent}
+.app-nexus .nx-gl span{font-family:var(--tf);font-size:12px}
+.app-nexus .nx-gl b{font-family:var(--tf);font-weight:400;font-size:clamp(20px,1.9vw,26px);line-height:1.15}
+.app-nexus .nx-gl:hover{background:var(--grad)}
+.app-nexus .f-timetable,.app-nexus .f-countdowns,.app-nexus .f-focus,.app-nexus .f-notes,.app-nexus .f-ai,.app-nexus .f-widgets{grid-column:span 2}
+.app-nexus .f-widgets{flex-direction:row;align-items:center;gap:20px}
+.app-nexus .f-widgets .nx-tile-ic{margin:0;width:70px;height:70px;flex:none}
+.app-nexus .f-widgets .nx-tile-ic .nx-px{width:36px;height:36px}
+
+/* ================= CTA ================= */
+.app-nexus .nx-cta{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14vh var(--gut);overflow:hidden;isolation:isolate}
+.app-nexus .nx-cta>.aurora{inset:-10%;z-index:-2;opacity:.65;filter:blur(90px) saturate(1.3)}
+.app-nexus .nx-cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,transparent 26%),radial-gradient(ellipse at 50% 40%,transparent 0%,rgba(0,0,0,.55) 65%,var(--bg) 100%)}
+.app-nexus .nx-cta .nx-grid{z-index:-1}
+.app-nexus .nx-cta-star{position:relative;width:clamp(130px,14vw,180px);height:clamp(130px,14vw,180px);margin:0 0 6vh}
+.app-nexus .nx-cta-glow{position:absolute;inset:-40%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c2) 45%,transparent),transparent 65%);filter:blur(10px);animation:p2breathe 6s ease-in-out infinite}
+.app-nexus .nx-cta-badge{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.app-nexus .nx-cta-h{font-family:var(--tf);font-weight:700;font-size:clamp(38px,7vw,108px);line-height:1.05;letter-spacing:0;margin:0 0 5vh;text-transform:uppercase}
+.app-nexus .nx-cta-row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;z-index:20}
+
+/* ================= XP HUD ================= */
+.app-nexus .nx-hud{position:fixed;left:20px;bottom:20px;z-index:65;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;pointer-events:none;
+  background:rgba(12,9,22,.85);border:2px solid color-mix(in srgb,var(--c2) 50%,transparent);box-shadow:4px 4px 0 rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-family:var(--tf);font-size:11px;color:#fff;opacity:0;transform:translateY(24px);transition:opacity .3s steps(3),transform .4s steps(4)}
+.app-nexus .nx-hud.show{opacity:1;transform:none}
+.app-nexus .nx-hud-lv b{font-weight:400;color:var(--c3)}
+.app-nexus .nx-hud-bar{width:150px;height:10px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.app-nexus .nx-hud-bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--c2) 0 8px,var(--c3) 8px 10px);transform-origin:0 50%;transform:scaleX(0)}
+.app-nexus .nx-hud-xp{color:var(--muted)}
+.app-nexus .nx-hud-up{position:absolute;left:0;bottom:calc(100% + 8px);padding:6px 10px;border-radius:6px;white-space:nowrap;background:var(--grad);color:#120c22;opacity:0;transform:translateY(8px);transition:opacity .2s steps(2),transform .3s steps(3)}
+.app-nexus .nx-hud.up .nx-hud-up{opacity:1;transform:none}
+.app-nexus .nx-hud.up{border-color:var(--c3)}
+.app-nexus .nx-pop{position:fixed;z-index:200;pointer-events:none;font-family:var(--tf);font-size:14px;color:var(--c3);text-shadow:0 0 10px var(--glow),2px 2px 0 #000;animation:nxpop 1.2s steps(10) forwards}
+@keyframes nxpop{to{transform:translateY(-44px);opacity:0}}
+
+/* ================= no GSAP / reduced motion ================= */
+.app-nexus .nx-static .nx-plan{height:auto}
+.app-nexus .nx-static .nx-plan-sticky{position:relative;height:auto;padding:14vh var(--gut)}
+.app-nexus .nx-static .nx-steps{min-height:0}
+.app-nexus .nx-static .nx-step{position:relative;opacity:1;transform:none;margin-bottom:22px}
+.app-nexus .nx-static .nx-dots{display:none}
+.app-nexus .nx-static .nx-desk .nx-win.open{filter:none}
+
+/* ================= responsive ================= */
+@media (max-width:1000px){
+  .app-nexus .nx-icons,.app-nexus .nx-clockw{display:none}
+  .app-nexus .nx-hero{padding-bottom:60px}
+  .app-nexus .nx-dock{position:relative;bottom:auto;margin-top:42px;flex-wrap:wrap;justify-content:center;width:auto;max-width:560px}
+  .app-nexus .nx-tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app-nexus .t-calc{grid-row:span 2}
+  .app-nexus .t-xp{grid-column:1/-1}
+  .app-nexus .nx-wall2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app-nexus .nx-wall2 .nx-tile{grid-column:auto}
+  .app-nexus .nx-wall2 .nx-gl,.app-nexus .nx-wall2 .wide2{grid-column:1/-1}
+  .app-nexus .nx-gl{min-height:0;flex-direction:row;align-items:baseline;gap:14px;justify-content:flex-start}
+}
+@media (max-width:900px){
+  .app-nexus .nx-plan-sticky{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:84px var(--gut) 18px;align-items:stretch}
+  .app-nexus .nx-plan .nx-eb{margin-bottom:8px}
+  .app-nexus .nx-plan .nx-h{font-size:clamp(22px,6vw,36px)}
+  .app-nexus .nx-steps{min-height:126px;margin-top:12px}
+  .app-nexus .nx-step h3{font-size:19px;margin:6px 0}
+  .app-nexus .nx-step h3 .nx-px{width:20px;height:20px}
+  .app-nexus .nx-step p{font-size:14.5px}
+  .app-nexus .nx-dots{margin-top:4px}
+  .app-nexus .nx-desk{height:auto;min-height:0}
+  .app-nexus .nx-desk .w0,.app-nexus .nx-desk .w1,.app-nexus .nx-desk .w2,.app-nexus .nx-desk .w3,.app-nexus .nx-desk .w4{width:86%;height:70%;transform-origin:50% 50%}
+  .app-nexus .nx-desk .w0{left:3%;top:3%}.app-nexus .nx-desk .w1{left:6%;top:9%}.app-nexus .nx-desk .w2{left:8%;top:15%;height:auto}.app-nexus .nx-desk .w3{left:10%;top:21%}.app-nexus .nx-desk .w4{left:11%;top:27%}
+  .app-nexus .nx-focus-in{grid-template-columns:minmax(0,1fr)}
+  .app-nexus .nx-ringwrap{width:min(100%,360px)}
+  .app-nexus .nx-editor{grid-template-columns:minmax(0,1fr);min-height:0}
+  .app-nexus .nx-tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:2px solid rgba(255,255,255,.06);padding:8px;scrollbar-width:none}
+  .app-nexus .nx-tabs::-webkit-scrollbar{display:none}
+  .app-nexus .nx-tab{flex:none;padding:9px 10px}
+  .app-nexus .nx-pane{padding:18px;min-height:340px}
+  .app-nexus .nx-wp{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
+  .app-nexus .nx-wd{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;min-width:0}
+  .app-nexus .wd-dash{grid-column:1/-1;grid-row:1;height:250px}
+  .app-nexus .wd-cd{min-width:0}
+}
+@media (max-width:620px){
+  .app-nexus .nx-sec{padding:11vh 0}
+  .app-nexus h2.nx-h{font-size:clamp(26px,7.6vw,40px)}
+  .app-nexus .nx-hero{padding:100px 16px 50px}
+  .app-nexus .nx-title{font-size:clamp(56px,17vw,90px)}
+  .app-nexus .nx-dock{gap:5px;padding:8px;max-width:100%}
+  .app-nexus .nx-dk{width:38px;height:38px;border-radius:8px}
+  .app-nexus .nx-dk .nx-px{width:19px;height:19px}
+  .app-nexus .nx-dk:hover,.app-nexus .nx-dk:focus-visible{transform:translateY(-4px)}
+  .app-nexus .nx-tip{display:none}
+  .app-nexus .nx-tt-col span{font-size:9.5px}
+  .app-nexus .nx-tt-col b{font-size:9px}
+  .app-nexus .nx-win-body{padding:10px}
+  .app-nexus .nx-tasks{gap:8px}.app-nexus .nx-tasks li{font-size:13px}
+  .app-nexus .nx-toast{padding:8px 10px}.app-nexus .nx-toast b{font-size:13px}
+  .app-nexus .nx-tgrid{grid-template-columns:minmax(0,1fr)}
+  .app-nexus .t-calc{grid-row:auto}.app-nexus .t-xp{grid-column:auto}
+  .app-nexus .nx-xpw{flex-direction:column;align-items:flex-start}
+  .app-nexus .nx-lvl{width:80px;height:80px}
+  .app-nexus .nx-wall2{gap:8px}
+  .app-nexus .nx-tile{min-height:0;padding:14px;gap:6px}
+  .app-nexus .nx-tile-ic{width:36px;height:36px;margin-bottom:4px}
+  .app-nexus .nx-tile-ic .nx-px{width:20px;height:20px}
+  .app-nexus .nx-tile h3{font-size:13.5px}
+  .app-nexus .nx-tile p{font-size:13px;line-height:1.45}
+  .app-nexus .nx-gl{padding:12px 14px}
+  .app-nexus .nx-gl b{font-size:17px}
+  .app-nexus .f-widgets{flex-direction:column;align-items:flex-start;gap:6px}
+  .app-nexus .f-widgets .nx-tile-ic{width:36px;height:36px}
+  .app-nexus .f-widgets .nx-tile-ic .nx-px{width:20px;height:20px}
+  .app-nexus .wd-task ul{font-size:13px}
+  .app-nexus .wd-clock b{font-size:30px}
+  .app-nexus .wd-cd b{font-size:28px}
+  .app-nexus .nx-hud{left:50%;margin-left:-118px;bottom:12px;padding:7px 10px;font-size:10px}
+  .app-nexus .nx-hud-bar{width:120px}
+  .app-nexus .nx-pane-b{font-size:15.5px}
+  .app-nexus .k-writing .nx-txt{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  .app-nexus .nx-inv,.app-nexus .nx-ship,.app-nexus .nx-press,.app-nexus .nx-cta-glow{animation:none!important}
+  .app-nexus .nx-tile.in{animation:none;opacity:1}
+  .app-nexus .nx-desk .nx-win,.app-nexus .nx-tt-col span,.app-nexus .nx-chips span,.app-nexus .nx-toast{transition-duration:.01s;transition-delay:0s}
+}
+
+/* ================= opening animation (stage lives in the scrollIntro overlay) ================= */
+.app-nexus.nxx-stage{background:#000;font-family:var(--tf)}
+.app-nexus.nxx-stage .nxx-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.app-nexus.nxx-stage .nxx-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.7) 100%)}
+.app-nexus.nxx-stage .nxx-log{position:absolute;left:max(20px,4vw);top:max(22px,5vh);font-size:clamp(10px,1vw,13px);line-height:1.9;color:var(--c3);z-index:2}
+.app-nexus.nxx-stage .nxx-log p{margin:0;display:flex;gap:14px;opacity:0}
+.app-nexus.nxx-stage .nxx-log p.on{opacity:1}
+.app-nexus.nxx-stage .nxx-log b{font-weight:400;color:#3fd17a;opacity:0}
+.app-nexus.nxx-stage .nxx-log p.ok b{opacity:1}
+.app-nexus.nxx-stage .nxx-load{position:absolute;left:50%;bottom:max(76px,11vh);width:min(420px,80vw);margin-left:calc(min(420px,80vw) / -2);z-index:2}
+.app-nexus.nxx-stage .nxx-load p{display:flex;justify-content:space-between;margin:0 0 10px;font-size:12px;color:#fff;letter-spacing:.06em}
+.app-nexus.nxx-stage .nxx-load b{font-weight:400;color:var(--c3)}
+.app-nexus.nxx-stage .nxx-bar{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;padding:4px;border:2px solid var(--c2)}
+.app-nexus.nxx-stage .nxx-bar i{height:14px;background:rgba(255,255,255,.06)}
+.app-nexus.nxx-stage .nxx-bar i.on{background:var(--c2)}
+.app-nexus.nxx-stage .nxx-bar i.on:nth-child(n+14){background:var(--c3)}
+.app-nexus.nxx-stage .nxx-tag{position:absolute;left:0;right:0;top:62%;margin:0;padding:0 16px;text-align:center;font-size:clamp(12px,1.4vw,18px);letter-spacing:.04em;color:rgba(255,255,255,.78);opacity:0;z-index:2}

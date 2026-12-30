@@ -1,0 +1,17 @@
+{
+  "name": "Outpost",
+  "type": "website",
+  "font": "Panchang",
+  "accent": "#cbb994",
+  "status": "Coming Soon",
+  "tagline": "Point it at a repo and watch your uptime, live.",
+  "ui": "outpost",
+  "disclaimer": "Coming soon.",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "url": "",
+  "button": ""
+}

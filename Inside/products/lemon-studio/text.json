@@ -1,0 +1,20 @@
+{
+  "name": "Lemon Studio.",
+  "type": "app",
+  "font": "RX100",
+  "accent": "#f6c33d",
+  "status": "Coming Soon",
+  "tagline": "The creative studio behind everything BlackLemon.",
+  "ui": "default",
+  "disclaimer": "Coming soon.",
+  "layout": [
+    "Highlights",
+    "Look Closer",
+    "And so much more"
+  ],
+  "mac": {
+    "silicon": "",
+    "intel": ""
+  },
+  "windows": ""
+}
